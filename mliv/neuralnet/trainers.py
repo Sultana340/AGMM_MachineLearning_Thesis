@@ -40,7 +40,7 @@ def train_agmm(
     batch_size=100,
     train_learner_every=1,
     train_adversary_every=1,
-    device=None,
+    device='cpu',
     DEBUG=False,
 ):
     if X_IMAGE:
@@ -139,7 +139,7 @@ def train_kernellayergmm(
     batch_size=100,
     train_learner_every=1,
     train_adversary_every=1,
-    device=None,
+    device='cpu',
     DEBUG=False,
 ):
     if X_IMAGE:
@@ -251,7 +251,7 @@ def train_centroidmmdgmm(
     batch_size=100,
     train_learner_every=1,
     train_adversary_every=1,
-    device=None,
+    device='cpu',
     DEBUG=False,
 ):
     if X_IMAGE:
@@ -361,7 +361,7 @@ def train_kernellossagmm(
     batch_size=100,
     train_learner_every=1,
     train_adversary_every=1,
-    device=None,
+    device='cpu',
     DEBUG=False,
 ):
     if X_IMAGE:

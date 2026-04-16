@@ -60,7 +60,7 @@ def train_hyperparam_select(est, dgp):
     learner_l2 = 1e-4
     adversary_l2 = 1e-4
     adversary_norm_reg = 1e-4
-    n_epochs = 200
+    n_epochs = 100
     bs = 100
     train_learner_every = 1
     train_adversary_every = 1
@@ -90,9 +90,7 @@ def train_hyperparam_select(est, dgp):
             bs, train_learner_every, train_adversary_every)
 
 
-def experiment(dgp, iv_strength, tau_fn, num_data, est, device=None, DEBUG=False):
-    if torch.cuda.is_available():
-        torch.cuda.empty_cache()
+def experiment(dgp, iv_strength, tau_fn, num_data, est, device='cpu', DEBUG=False):
     # print("Experiment")
     # print(dgp,est,iv_strength,tau_fn)
 

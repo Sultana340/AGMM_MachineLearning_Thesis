@@ -1,0 +1,14 @@
+Date : 2026-o4-16
+Python: 3.11.2
+Device: CPU
+Script: run_mnist_ours.py
+Estimator: AGMM, KernelLayerMMDGMM
+DGP: z_image, xz_image
+IV Strength: 0.3, 0.5
+num_data: 1000
+Monte Carlo runs: 5
+output: results/abs_0.3_z_image_1000_AGMM.csv, results/abs_0.3_z_image_1000_KernelLayerMMDGMM.csv, 
+results/abs_0.5_z_image_1000_AGMM.csv, results/abs_0.5_z_image_1000_KernelLayerMMDGMM.csv,
+ results/abs_0.3_xz_image_1000_AGMM.csv, results/abs_0.3_xz_image_1000_KernelLayerMMDGMM.csv,
+  results/abs_0.5_xz_image_1000_AGMM.csv, results/abs_0.5_xz_image_1000_KernelLayerMMDGMM.csv
+  

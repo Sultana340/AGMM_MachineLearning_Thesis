@@ -91,7 +91,7 @@ class _BaseAGMM:
         """
         if model == 'avg':
             preds = np.array([torch.load(os.path.join(self.model_dir,
-                                                      "epoch{}".format(i)))(T).cpu().data.numpy()
+                                                      "epoch{}".format(i)), weights_only=False)(T).cpu().data.numpy()
                               for i in np.arange(burn_in, self.n_epochs)])
             if alpha is None:
                 return np.mean(preds, axis=0)
@@ -101,10 +101,10 @@ class _BaseAGMM:
                         preds, 100 * alpha / 2, axis=0), np.percentile(preds, 100 * (1 - alpha / 2), axis=0)
         if model == 'final':
             return torch.load(os.path.join(self.model_dir,
-                                           "epoch{}".format(self.n_epochs - 1)))(T).cpu().data.numpy()
+                                           "epoch{}".format(self.n_epochs - 1)), weights_only=False)(T).cpu().data.numpy()
         if isinstance(model, int):
             return torch.load(os.path.join(self.model_dir,
-                                           "epoch{}".format(model)))(T).cpu().data.numpy()
+                                           "epoch{}".format(model)), weights_only=False)(T).cpu().data.numpy()
 
 
 class _BaseSupLossAGMM(_BaseAGMM):
@@ -112,7 +112,7 @@ class _BaseSupLossAGMM(_BaseAGMM):
     def fit(self, Z, T, Y,
             learner_l2=1e-3, adversary_l2=1e-4, adversary_norm_reg=1e-3,
             learner_lr=0.001, adversary_lr=0.001, n_epochs=100, bs=100, train_learner_every=1, train_adversary_every=1,
-            ols_weight=0., warm_start=False, logger=None, model_dir='.', device=None, verbose=0):
+            ols_weight=0., warm_start=False, logger=None, model_dir='.', device='cpu', verbose=0):
         """
         Parameters
         ----------
@@ -353,7 +353,7 @@ class KernelLossAGMM(_BaseAGMM):
     def fit(self, Z, T, Y,
             learner_l2=1e-3, adversary_l2=1e-4,
             learner_lr=0.001, adversary_lr=0.001, n_epochs=100, bs=100, train_learner_every=1, train_adversary_every=1,
-            ols_weight=0.0, warm_start=False, logger=None, model_dir='.', device=None, verbose=0):
+            ols_weight=0.0, warm_start=False, logger=None, model_dir='.', device='cpu', verbose=0):
         """
         Parameters
         ----------
@@ -492,7 +492,7 @@ class MMDGMM(_BaseAGMM):
     def fit(self, Z, T, Y,
             learner_l2=1e-3, adversary_l2=1e-4, adversary_norm_reg=1e-3,
             learner_lr=0.001, adversary_lr=0.001, n_epochs=100, bs1=100, bs2=100, bs3=100, train_learner_every=1, train_adversary_every=1,
-            ols_weight=0.0, warm_start=False, logger=None, model_dir='.', device=None, verbose=0):
+            ols_weight=0.0, warm_start=False, logger=None, model_dir='.', device='cpu', verbose=0):
         """
         Parameters
         ----------

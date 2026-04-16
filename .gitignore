@@ -102,3 +102,8 @@ ENV/
 
 # .DS_Store
 .DS_Store
+agmm_model/
+klayer_model/
+results/
+runs/
+datasets/

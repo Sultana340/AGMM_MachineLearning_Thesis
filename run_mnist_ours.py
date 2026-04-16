@@ -13,20 +13,20 @@ warnings.simplefilter('ignore')
 
 
 def main():
-    device = torch.cuda.current_device() if torch.cuda.is_available() else None
-    print("Using GPU", device)
+    device = 'cpu'
+    print("Using device", device)
     VERBOSE = False
 
     tau_fns = ["abs"]  # , "sin", "2dpoly", "rand_pw", "3dpoly"]
-    iv_strengths = [0.5]
+    iv_strengths = [0.3,0.5]
     estimators = ["AGMM", "KernelLayerMMDGMM"]
-    dgps = ["z_image", "x_image", "xz_image"]
-    num_datas = [20000]
+    dgps = ["z_image", "xz_image"]  # , "z_image", "z_image_confounder"]
+    num_datas = [1000]
 
     settings = list(itertools.product(
         tau_fns, iv_strengths, dgps, num_datas, estimators))
     result_dict = {}
-    monte_carlo = 10  # number of monte carlo runs to perform
+    monte_carlo = 5  # number of monte carlo runs to perform
 
     for (tau_fn, iv_strength, dgp, num_data, est) in settings:
         print("------ Setting ------")
@@ -47,6 +47,36 @@ def main():
         print("----- Results -----")
         print("Average MSE", np_results.mean(axis=0)[5])
         print("Standard deviation MSE", np_results.std(axis=0)[5])
+
+        import os
+        import pandas as pd
+
+        os.makedirs("results", exist_ok=True)
+
+        avg_mse = np_results.mean(axis=0)[5]
+        std_mse = np_results.std(axis=0)[5]
+
+        # Raw results
+        df = pd.DataFrame({
+            'tau_fn': [tau_fn] * monte_carlo,
+            'iv_strength': [iv_strength] * monte_carlo,
+            'dgp': [dgp] * monte_carlo,
+            'num_data': [num_data] * monte_carlo,
+            'estimator': [est] * monte_carlo,
+            'mse': np_results[:, 5]
+        })
+        df.to_csv(f"results/{tau_fn}_{iv_strength}_{dgp}_{num_data}_{est}.csv", index=False)
+        # Summary results
+        summary_df = pd.DataFrame({
+            'tau_fn': [tau_fn],
+            'iv_strength': [iv_strength],
+            'dgp': [dgp],
+            'num_data': [num_data],
+            'estimator': [est],
+            'avg_mse': [avg_mse],
+            'std_mse': [std_mse]
+        })
+        summary_df.to_csv(f"results/{tau_fn}_{iv_strength}_{dgp}_{num_data}_{est}_summary.csv", index=False)
 
 
 if __name__ == '__main__':
